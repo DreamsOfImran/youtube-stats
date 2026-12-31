@@ -2,6 +2,17 @@
 
 macOS menu bar app: your exact YouTube subscriber count in the menu bar, your videos' views and likes on click. Refreshes every minute.
 
+![The popover in dark and light mode, with subscribers, views and likes](docs/popover.png)
+
+<details>
+<summary>First run and refreshing</summary>
+
+![The sign-in prompt, and the popover while it refreshes](docs/states.png)
+
+</details>
+
+Screenshots show sample data.
+
 - Left-click: popover with your videos. Right-click: refresh, switch channel or sign out, quit.
 - Works with menu bar managers such as Thaw: the item keeps one fixed name, so it stays where you put it.
 - First run: click the icon, then **Sign in to YouTube**.
