@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>youtube-stats</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1c1c1e; --dim: #6b6b70; --line: #0000001a; --error: #b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1a1a1c; --fg: #f5f5f7; --dim: #a1a1a6; --line: #ffffff1f; --error: #ff8a80; } }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: transparent; font: 13px/1.4 -apple-system, system-ui, sans-serif; color: var(--fg); }
+  main { max-height: 420px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; user-select: none; cursor: default; }
+  header { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 13px; font-weight: 500; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #count { font-size: 30px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  #count small { font-size: 13px; font-weight: 400; color: var(--dim); }
+  ul { list-style: none; padding: 6px 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; align-content: start; overflow-y: auto; }
+  li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; padding: 6px 16px; }
+  li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  li .likes { text-align: left; font-weight: 400; color: var(--dim); }
+  li svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; fill: currentColor; }
+  #message { margin: auto; padding: 24px; text-align: center; color: var(--dim); }
+  #message button { margin-top: 12px; }
+  #error { padding: 8px 16px; font-size: 12px; color: var(--error); border-top: 1px solid var(--line); }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; font-size: 11px; color: var(--dim); border-top: 1px solid var(--line); }
+  footer span { display: flex; align-items: center; gap: 6px; }
+  .refreshing #updated::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--line); border-top-color: var(--fg); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .refreshing #updated::before { animation: none; } }
+</style>
+</head>
+<body>
+<main class="refreshing">
+  <header id="header" hidden><h1 id="channel"></h1><div id="count"></div></header>
+  <ul id="videos" tabindex="0" aria-label="Videos with views and likes" hidden></ul>
+  <div id="message"><p id="text">Loading…</p><button id="signin" hidden>Sign in to YouTube</button></div>
+  <p id="error" role="alert" hidden></p>
+  <footer><span id="updated">Refreshing…</span><button id="refresh" disabled>Refresh</button></footer>
+</main>
+<template id="thumb"><svg viewBox="0 0 24 24" role="img" aria-label="Likes"><path d="M2 10h4v11H2zM8 21h9.5a2.5 2.5 0 0 0 2.4-1.8l2-7A2.5 2.5 0 0 0 19.5 9H14l.8-4.4A2.2 2.2 0 0 0 12.6 2L8 9.5z"/></svg></template>
+<script src="main.js"></script>
+</body>
+</html>

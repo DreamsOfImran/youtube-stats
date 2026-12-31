@@ -1,0 +1,13 @@
+{
+  "name": "youtube-stats",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "tauri": "tauri",
+    "build": "tauri build --bundles app"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

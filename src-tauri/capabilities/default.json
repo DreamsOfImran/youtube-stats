@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Popover only. The YouTube Studio window gets no access to the app.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-set-size"]
+}
